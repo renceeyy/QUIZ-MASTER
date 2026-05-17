@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MASTER QUIZ_ALFEREZ</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <video autoplay muted loop playsinline id="bg-video">
+        <source src="quiz.MOV" type="video/mp4">
+    </video>
+
+    <div class="main-container">
+        <div class="glass-card" id="main-card">
+            <header>
+                <h1 class="logo">QUIZ<span>MASTER</span></h1>
+                <div class="nav-tabs">
+                    <button class="tab-btn active" id="tab-add" onclick="showInterface('creator')">ADD QUIZ</button>
+                    <button class="tab-btn" id="tab-take" onclick="showInterface('player')">TAKE QUIZ</button>
+                </div>
+            </header>
+
+            <div class="scroll-area">
+                <section id="creator-interface" class="interface-content">
+                    <div class="input-wrapper">
+                        <label>Question</label>
+                        <input type="text" id="quest-input" placeholder="What is the question?">
+                    </div>
+                    
+                    <div class="options-grid">
+                        <div class="input-wrapper"><label>Option A</label><input type="text" id="opt1"></div>
+                        <div class="input-wrapper"><label>Option B</label><input type="text" id="opt2"></div>
+                        <div class="input-wrapper"><label>Option C</label><input type="text" id="opt3"></div>
+                        <div class="input-wrapper">
+                            <label>Correct Key</label>
+                            <select id="correct-idx">
+                                <option value="0">Option A</option>
+                                <option value="1">Option B</option>
+                                <option value="2">Option C</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="action-btn add-btn" onclick="saveQuestion()">Add Question</button>
+                    <p id="msg" class="status-msg"></p>
+                </section>
+
+                <section id="player-interface" class="interface-content" style="display:none;">
+                    <div id="quiz-grid"></div>
+                    <div id="quiz-footer"></div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

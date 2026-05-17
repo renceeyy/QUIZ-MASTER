@@ -1,0 +1,224 @@
+:root {
+    --primary: #8b5cf6;
+    --success: #10b981;
+    --danger: #ef4444;
+    --glass: rgba(255, 255, 255, 0.96);
+    --bg-dark: #1e293b;
+    --border: #eef2f6;
+    --input-bg: #f8fafc;
+}
+
+* {
+    box-sizing: border-box;
+    outline: none;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #000;
+}
+
+#bg-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+    filter: brightness(0.3);
+    pointer-events: none;
+}
+
+.glass-card {
+    background: var(--glass);
+    backdrop-filter: blur(20px);
+    width: 95%;
+    max-width: 900px; /* Fixed width as requested */
+    height: 88vh;
+    padding: 2.5rem;
+    border-radius: 40px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.scroll-area {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 10px;
+}
+
+/* Custom Scrollbar */
+.scroll-area::-webkit-scrollbar {
+    width: 5px;
+}
+
+.scroll-area::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+}
+
+.logo {
+    font-size: 2.2rem;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: #1e293b;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.nav-tabs {
+    background: #f1f5f9;
+    padding: 6px;
+    border-radius: 20px;
+    display: flex;
+    gap: 8px;
+    margin-bottom: 2rem;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    background: transparent;
+    font-weight: 700;
+    color: #64748b;
+    cursor: pointer;
+    border-radius: 15px;
+    transition: 0.2s ease;
+}
+
+.tab-btn.active {
+    background: white;
+    color: var(--primary);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+input[type="text"], 
+select {
+    width: 100%;
+    padding: 16px;
+    border-radius: 15px;
+    border: 2px solid var(--border);
+    background: var(--input-bg);
+    margin-bottom: 15px;
+    font-family: inherit;
+    font-weight: 600;
+}
+
+.options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.status-msg {
+    text-align: center;
+    color: var(--success);
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+#quiz-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(900px, 1fr)); 
+    gap: 20px;
+    width: 100%;
+}
+
+.collapsible {
+    background: #fff;
+    border-radius: 25px;
+    border: 1px solid var(--border);
+    width: 100%; /* Ensures it fills its grid cell */
+}
+
+.collapsible-header {
+    padding: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--primary);
+}
+
+.collapsible-content {
+    padding: 0 25px; /* Increased padding for an expanded feel */
+    max-height: 0;
+    overflow: hidden;
+    transition: 0.4s ease-out;
+}
+
+.collapsible.active .collapsible-content {
+    padding-bottom: 30px;
+    max-height: 1500px;
+}
+
+.option-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px; /* Bigger touch/click targets */
+    background: var(--input-bg);
+    border: 2px solid #f1f5f9;
+    border-radius: 15px;
+    margin: 10px 0;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.option-row:hover {
+    border-color: var(--primary);
+    background: #fcfaff;
+}
+
+.action-btn {
+    width: 100%;
+    padding: 18px;
+    border: none;
+    border-radius: 18px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.1s ease;
+}
+
+.add-btn {
+    background: var(--primary);
+    color: white;
+    margin-top: 10px;
+}
+
+.submit-btn {
+    background: var(--success);
+    color: white;
+    margin-top: 25px;
+}
+
+.retake-btn {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+.score-display {
+    background: var(--bg-dark);
+    color: white;
+    padding: 35px;
+    border-radius: 30px;
+    text-align: center;
+    font-weight: 800;
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+}
